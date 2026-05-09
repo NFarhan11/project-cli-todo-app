@@ -3,13 +3,24 @@
 #include <string.h>
 #include <stdio.h>
 
-/*TODO*/
+void init_list(TodoList *list)
+{
+    // allocate memory space for 4 Todo
+    list->items = malloc(sizeof(Todo) * list->capacity);
+    list->size = 0;
+    list->capacity = 4;
 
-void init_list(TodoList *list);
-void free_list(TodoList *list);
+    if (list->items == NULL)
+    {
+        printf("Memory allocation failed!");
+        // exit whole program, instead of just this function
+        exit(1);
+    }
+};
+// void free_list(TodoList *list);
 
-static void resize_if_needed(TodoList *list);
+// static void resize_if_needed(TodoList *list);
 
-void add_todo(TodoList *list, const char *title);
-void delete_todo(TodoList *list, int id);
-void list_todos(const TodoList *list);
+// void add_todo(TodoList *list, const char *title);
+// void delete_todo(TodoList *list, int id);
+// void list_todos(const TodoList *list);

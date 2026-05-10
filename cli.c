@@ -14,7 +14,7 @@ Required parsing:
 - detect command
 - extract argument
 */
-void start_cli()
+void start_cli(TodoList *list)
 {
     char input[256];
 
@@ -22,15 +22,22 @@ void start_cli()
     {
         printf("> ");
 
+        // read full line
         if (fgets(input, sizeof(input), stdin) == NULL)
         {
             break;
         }
 
+        // change \n to \0 from fgets
+        input[strcspn(input, "\n")] = '\0';
+
         printf("You typed: %s", input);
 
+        // Detect command
         if (strncmp(input, "add ", 4) == 0)
         {
+            char *title = input + 4;
+            add_todo(list, title);
             printf("ADD CMD\n");
         }
         else if (strncmp(input, "list", 4) == 0)

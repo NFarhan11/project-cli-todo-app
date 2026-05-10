@@ -21,6 +21,23 @@ void init_list(TodoList *list)
 
 // static void resize_if_needed(TodoList *list);
 
-// void add_todo(TodoList *list, const char *title);
+void add_todo(TodoList *list, const char *title)
+{
+    // need resize
+
+    Todo todo;
+
+    todo.id = list->size + 1;
+    todo.completed = 0;
+
+    strncpy(todo.title, title, sizeof(todo.title) - 1);
+    todo.title[sizeof(todo.title) - 1] = '\0';
+
+    list->items[list->size] = todo;
+    list->size++;
+
+    printf("%s", title);
+};
+
 // void delete_todo(TodoList *list, int id);
 // void list_todos(const TodoList *list);

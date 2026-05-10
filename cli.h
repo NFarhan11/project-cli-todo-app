@@ -3,6 +3,6 @@
 
 #include "todo.h"
 
-void start_cli();
+void start_cli(TodoList *list);
 
 #endif

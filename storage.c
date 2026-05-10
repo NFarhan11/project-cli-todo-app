@@ -3,8 +3,6 @@
 #include "string.h"
 #include "stdlib.h"
 
-// int load_from_file(TodoList *list, const char *filename)
-
 /*
 FILE -> READ LINE -> PARSE LINE -> CREATE ToDo -> INSERT into ToDoList
 */

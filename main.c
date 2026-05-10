@@ -10,7 +10,7 @@ int main()
     // load_from_file(&list, "todo.txt");
     load_from_file(&list, "todo.txt");
 
-    start_cli(&list);
+    start_cli();
 
     // save_to_file(&list, "todo.txt");
     // free_list(&list);

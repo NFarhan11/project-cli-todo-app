@@ -35,8 +35,8 @@ int load_from_file(TodoList *list, const char *filename)
         // create Todo object
         Todo todo;
         todo.id = atoi(id_str);
-        strncpy(todo.title, title, sizeof(todo.title) - 1);
-        todo.title[sizeof(todo.title) - 1] = '\0';
+        strncpy(todo.title, title, sizeof(todo.title) - 1); // size -1 to free a capacity for null terminator
+        todo.title[sizeof(todo.title) - 1] = '\0';          // manually ensure null termination `\0`
         todo.completed = atoi(completed_str);
 
         // print Todo

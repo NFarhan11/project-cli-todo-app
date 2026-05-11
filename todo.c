@@ -5,10 +5,10 @@
 
 void init_list(TodoList *list)
 {
-    // allocate memory space for 4 Todo
-    list->items = malloc(sizeof(Todo) * list->capacity);
     list->size = 0;
     list->capacity = 4;
+    // allocate memory space for 4 Todo
+    list->items = malloc(sizeof(Todo) * list->capacity);
 
     if (list->items == NULL)
     {
@@ -19,11 +19,40 @@ void init_list(TodoList *list)
 };
 // void free_list(TodoList *list);
 
-// static void resize_if_needed(TodoList *list);
+/*
+Check if we still have space, if yes do nothing.
+If no, allocate bigger memory.
+*/
+static void resize_if_needed(TodoList *list)
+{
+
+    // if size < capacity no need to resize
+    if (list->size < list->capacity)
+    {
+        return;
+    }
+
+    // reallocate bigger memory (doubling is a good strategy)
+    int new_capacity = list->capacity * 2;
+
+    // best practice: assign new pointer
+    Todo *temp = realloc(list->items, new_capacity * sizeof(Todo));
+
+    // check if fail
+    if (temp == NULL)
+    {
+        // original pointer will still be preserved
+        exit(1);
+    }
+
+    // replace Todo pointer and Todo capacity
+    list->items = temp;
+    list->capacity = new_capacity;
+};
 
 void add_todo(TodoList *list, const char *title)
 {
-    // need resize
+    resize_if_needed(list);
 
     Todo todo;
 

@@ -31,7 +31,7 @@ void start_cli(TodoList *list)
         // change \n to \0 from fgets
         input[strcspn(input, "\n")] = '\0';
 
-        printf("You typed: %s", input);
+        printf("You typed: %s\n", input);
 
         // Detect command
         if (strncmp(input, "add ", 4) == 0)
@@ -46,6 +46,7 @@ void start_cli(TodoList *list)
         }
         else if (strncmp(input, "exit", 4) == 0)
         {
+            printf("EXIT CMD\n");
             break;
         }
         else

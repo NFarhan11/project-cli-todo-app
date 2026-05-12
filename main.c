@@ -11,7 +11,7 @@ int main()
 
     start_cli(&list);
 
-    // save_to_file(&list, "todo.txt");
+    save_to_file(&list, "todo.txt");
     // free_list(&list);
 
     return 0;

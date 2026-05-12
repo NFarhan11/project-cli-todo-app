@@ -59,3 +59,31 @@ int load_from_file(TodoList *list, const char *filename)
 
     return 0;
 };
+
+int save_to_file(const TodoList *list, const char *filename)
+{
+
+    FILE *fptr;
+
+    fptr = fopen(filename, "w");
+
+    if (fptr == NULL)
+    {
+        return 1;
+    }
+
+    for (int i = 0; i < list->size; i++)
+    {
+        Todo *todo = &list->items[i];
+        fprintf(
+            fptr,
+            "%d|%s|%d\n",
+            todo->id,
+            todo->title,
+            todo->completed);
+    }
+
+    fclose(fptr);
+
+    return 0;
+};

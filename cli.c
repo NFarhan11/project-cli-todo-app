@@ -42,6 +42,7 @@ void start_cli(TodoList *list)
         }
         else if (strncmp(input, "list", 4) == 0)
         {
+            list_todos(list);
             printf("[LIST CMD]\n");
         }
         else if (strncmp(input, "exit", 4) == 0)

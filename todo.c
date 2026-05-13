@@ -76,4 +76,15 @@ void add_todo(TodoList *list, const char *title)
 };
 
 // void delete_todo(TodoList *list, int id);
-// void list_todos(const TodoList *list);
+
+void list_todos(const TodoList *list)
+{
+    for (int i = 0; i < list->size; i++)
+    {
+        Todo todo;
+        todo = list->items[i];
+        printf("%d|", todo.id);
+        printf("%s|", todo.title);
+        printf("%d\n", todo.completed);
+    }
+};

@@ -17,7 +17,14 @@ void init_list(TodoList *list)
         exit(1);
     }
 };
-// void free_list(TodoList *list);
+
+void free_list(TodoList *list)
+{
+    free(list->items);
+    list->items = NULL;
+    list->size = 0;
+    list->capacity = 0;
+};
 
 /*
 Check if we still have space, if yes do nothing.

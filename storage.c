@@ -38,8 +38,8 @@ int load_from_file(TodoList *list, const char *filename)
         todo.completed = atoi(completed_str);
 
         // print Todo
-        printf("%d\n", todo.id);
-        printf("%s\n", todo.title);
+        printf("%d|", todo.id);
+        printf("%s|", todo.title);
         printf("%d\n", todo.completed);
 
         // append to TodoList

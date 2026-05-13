@@ -38,20 +38,20 @@ void start_cli(TodoList *list)
         {
             char *title = input + 4;
             add_todo(list, title);
-            printf("ADD CMD\n");
+            printf("[ADD CMD]\n");
         }
         else if (strncmp(input, "list", 4) == 0)
         {
-            printf("LIST CMD\n");
+            printf("[LIST CMD]\n");
         }
         else if (strncmp(input, "exit", 4) == 0)
         {
-            printf("EXIT CMD\n");
+            printf("[EXIT CMD]\n");
             break;
         }
         else
         {
-            printf("Unknown CMD\n");
+            printf("[UNKNOWN CMD]\n");
         }
     }
 }

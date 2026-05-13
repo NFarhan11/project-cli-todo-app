@@ -72,7 +72,7 @@ void add_todo(TodoList *list, const char *title)
     list->items[list->size] = todo;
     list->size++;
 
-    printf("%s", title);
+    printf("ADDED: %s\n", title);
 };
 
 // void delete_todo(TodoList *list, int id);

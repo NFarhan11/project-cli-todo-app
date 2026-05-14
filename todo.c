@@ -75,7 +75,41 @@ void add_todo(TodoList *list, const char *title)
     printf("ADDED: %s\n", title);
 };
 
-// void delete_todo(TodoList *list, int id);
+/*
+DELETE a Todo by overwrite the Todo with later Todo
+SHIFT Left
+DECREASE Size
+*/
+void delete_todo(TodoList *list, int id)
+{
+    for (int i = 0; i < list->size; i++)
+    {
+        if (list->items[i].id == id)
+        {
+            /*
+            list->size - 1 to not iterate on last index
+            because we will remove that last index later.
+            */
+            for (int j = i; j < list->size - 1; j++)
+            {
+                list->items[j] = list->items[j + 1];
+            }
+
+            list->size--;
+
+            /*
+            still on the current i iteration, renumber the
+            id of the remaining items
+            */
+            for (int k = i; k < list->size; k++)
+            {
+                list->items[k].id = k + 1;
+            }
+
+            printf("DELETED: id %d\n", id);
+        }
+    }
+};
 
 void list_todos(const TodoList *list)
 {
@@ -87,4 +121,6 @@ void list_todos(const TodoList *list)
         printf("%s|", todo.title);
         printf("%d\n", todo.completed);
     }
+
+    printf("size: %d, capacity: %d\n", list->size, list->capacity);
 };

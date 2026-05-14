@@ -1,6 +1,7 @@
 #include "todo.h"
 #include "stdio.h"
 #include "string.h"
+#include "stdlib.h"
 
 /*
 Implement command loop:
@@ -44,6 +45,12 @@ void start_cli(TodoList *list)
         {
             list_todos(list);
             printf("[LIST CMD]\n");
+        }
+        else if (strncmp(input, "delete ", 7) == 0)
+        {
+            int id = atoi(input + 7);
+            delete_todo(list, id);
+            printf("[DELETE CMD]\n");
         }
         else if (strncmp(input, "exit", 4) == 0)
         {
